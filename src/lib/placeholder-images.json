@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "increased-efficiency",
-      "description": "A graph showing upward trends in efficiency.",
-      "imageUrl": "https://picsum.photos/seed/efficiency/600/400",
-      "imageHint": "graph efficiency"
+      "description": "Security personnel interacting with clients.",
+      "imageUrl": "https://images.unsplash.com/photo-16219266103F2-b3b0d4f1f2a3?q=80&w=2070&auto=format&fit=crop",
+      "imageHint": "security team"
     },
     {
       "id": "improved-communication",
