@@ -1,3 +1,12 @@
+import { PublicPageLayout } from '@/components/public-page-layout';
+import { Hero } from '@/components/landing/hero';
+import { Features } from '@/components/landing/features';
+
 export default function Home() {
-  return <></>;
+  return (
+    <PublicPageLayout>
+      <Hero />
+      <Features />
+    </PublicPageLayout>
+  );
 }
