@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -16,6 +15,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import type { DateRange } from 'react-day-picker';
+import { Label } from '@/components/ui/label';
 
 interface RosterFormProps {
     clientSites: string[];
@@ -52,44 +52,61 @@ export function RosterForm({ clientSites }: RosterFormProps) {
           <CardTitle>2. Select Date Range</CardTitle>
           <CardDescription>Select the start and end date for the roster.</CardDescription>
         </CardHeader>
-        <CardContent>
-            <fieldset disabled={!isSiteSelected} className="disabled:opacity-50">
-              <Popover>
-                <PopoverTrigger asChild>
-                  <Button
-                    id="date"
-                    variant={"outline"}
-                    className={cn(
-                      "w-[300px] justify-start text-left font-normal",
-                      !dateRange && "text-muted-foreground"
-                    )}
-                  >
-                    <CalendarIcon className="mr-2 h-4 w-4" />
-                    {dateRange?.from ? (
-                      dateRange.to ? (
-                        <>
-                          {format(dateRange.from, "LLL dd, y")} -{" "}
-                          {format(dateRange.to, "LLL dd, y")}
-                        </>
-                      ) : (
-                        format(dateRange.from, "LLL dd, y")
-                      )
-                    ) : (
-                      <span>Pick a date range</span>
-                    )}
-                  </Button>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    initialFocus
-                    mode="range"
-                    defaultMonth={dateRange?.from}
-                    selected={dateRange}
-                    onSelect={setDateRange}
-                    numberOfMonths={1}
-                  />
-                </PopoverContent>
-              </Popover>
+        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <fieldset disabled={!isSiteSelected} className="disabled:opacity-50 space-y-2">
+                <Label>Start Date</Label>
+                <Popover>
+                    <PopoverTrigger asChild>
+                    <Button
+                        id="start-date"
+                        variant={"outline"}
+                        className={cn(
+                        "w-full justify-start text-left font-normal",
+                        !dateRange?.from && "text-muted-foreground"
+                        )}
+                    >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {dateRange?.from ? format(dateRange.from, "LLL dd, y") : <span>Pick a start date</span>}
+                    </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                        initialFocus
+                        mode="single"
+                        selected={dateRange?.from}
+                        onSelect={(date) => setDateRange(prev => ({...prev, from: date}))}
+                        numberOfMonths={1}
+                    />
+                    </PopoverContent>
+                </Popover>
+            </fieldset>
+             <fieldset disabled={!isSiteSelected || !dateRange?.from} className="disabled:opacity-50 space-y-2">
+                <Label>End Date</Label>
+                <Popover>
+                    <PopoverTrigger asChild>
+                    <Button
+                        id="end-date"
+                        variant={"outline"}
+                        className={cn(
+                        "w-full justify-start text-left font-normal",
+                        !dateRange?.to && "text-muted-foreground"
+                        )}
+                    >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {dateRange?.to ? format(dateRange.to, "LLL dd, y") : <span>Pick an end date</span>}
+                    </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                        initialFocus
+                        mode="single"
+                        selected={dateRange?.to}
+                        onSelect={(date) => setDateRange(prev => ({...prev, to: date}))}
+                        disabled={{ before: dateRange?.from }}
+                        numberOfMonths={1}
+                    />
+                    </PopoverContent>
+                </Popover>
             </fieldset>
         </CardContent>
       </Card>
