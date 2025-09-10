@@ -1,8 +1,9 @@
 'use server';
 
 import { db } from '@/lib/firebase';
-import { collection, addDoc, getDocs } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, limit } from 'firebase/firestore';
 import type { Site, Officer } from './lib/types';
+import type { CompanyProfile } from '../company-setup/lib/types';
 
 interface RosterData {
     site: Site;
@@ -55,5 +56,28 @@ export async function getRosters() {
   } catch (error) {
     console.error("Error fetching rosters: ", error);
     return [];
+  }
+}
+
+export async function getCompanySetup() {
+  try {
+    const q = query(collection(db, "company_profile"), limit(1));
+    const querySnapshot = await getDocs(q);
+
+    if (querySnapshot.empty) {
+      console.log("No company profile found.");
+      return { name: "Your Company", clients: [] };
+    }
+
+    const companyDoc = querySnapshot.docs[0];
+    const companyData = companyDoc.data() as Omit<CompanyProfile, 'id'>;
+    
+    return {
+      name: companyData.companyName || "Your Company",
+      clients: companyData.clients.map(client => client.clientName) || [],
+    };
+  } catch (error) {
+    console.error("Error fetching company setup: ", error);
+    return { name: "Your Company", clients: [] };
   }
 }
