@@ -1,33 +1,4 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { Building2, AlertCircle, QrCode, Bot } from 'lucide-react';
-import Image from 'next/image';
-
-const featuresData = [
-    {
-      icon: <Building2 className="h-8 w-8 text-primary" />,
-      title: 'Company Setup',
-      description: 'Quickly set up and manage your company profile and users.',
-      href: '/dashboard/company-setup'
-    },
-    {
-      icon: <AlertCircle className="h-8 w-8 text-primary" />,
-      title: 'Incident Report',
-      description: 'Report and track incidents in real-time with our secure system.',
-      href: '/dashboard/incident-report'
-    },
-    {
-      icon: <QrCode className="h-8 w-8 text-primary" />,
-      title: 'QR Patrol System',
-      description: 'Manage patrols and site visits with our QR code technology.',
-      href: '/dashboard/qr-patrol-setup'
-    },
-    {
-        icon: <Bot className="h-8 w-8 text-primary" />,
-        title: 'AI Pattern Analysis',
-        description: 'Leverage AI to analyze incident and patrol data for insights.',
-        href: '/dashboard/ai-analysis'
-    },
-  ];
 
 export default function DashboardPage() {
   return (
@@ -40,25 +11,6 @@ export default function DashboardPage() {
           </CardDescription>
         </CardHeader>
       </Card>
-
-      <div>
-        <h2 className="text-2xl font-semibold mb-4">Core Features of Our Solutions</h2>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {featuresData.map((feature) => (
-                <Card key={feature.title}>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">
-                            {feature.title}
-                        </CardTitle>
-                        {feature.icon}
-                    </CardHeader>
-                    <CardContent>
-                        <p className="text-xs text-muted-foreground">{feature.description}</p>
-                    </CardContent>
-                </Card>
-            ))}
-        </div>
-      </div>
 
       <Card>
         <div className="p-6">
