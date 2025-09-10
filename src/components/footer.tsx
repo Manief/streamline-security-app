@@ -50,7 +50,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t border-primary-foreground/20 pt-8 text-center text-sm text-primary-foreground/80">
-          <p>&copy; {new Date().getFullYear()} SSO PROJECT NAME. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} StreamlineSecurityOperations. All rights reserved.</p>
         </div>
       </div>
     </footer>
