@@ -1,31 +1,30 @@
 import Image from 'next/image';
-import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { placeholderImages } from '@/lib/placeholder-images';
 
 export function EfficiencyHighlight() {
   const efficiencyImage = placeholderImages.find(p => p.id === 'increased-efficiency');
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Increased Efficiency</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <div className="max-w-5xl mx-auto px-6 py-10 text-center">
+      <div className="rounded-lg overflow-hidden shadow-md">
         {efficiencyImage && (
-            <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                <Image
-                    src={efficiencyImage.imageUrl}
-                    alt={efficiencyImage.description}
-                    data-ai-hint={efficiencyImage.imageHint}
-                    fill
-                    className="object-cover"
-                />
-            </div>
+            <Image
+                src={efficiencyImage.imageUrl}
+                alt={efficiencyImage.description}
+                data-ai-hint={efficiencyImage.imageHint}
+                width={1200}
+                height={700}
+                className="w-full h-auto object-cover"
+                priority
+            />
         )}
-        <p className="text-muted-foreground">
+      </div>
+      <div className="mt-6">
+        <h2 className="text-2xl font-semibold text-foreground">Increased Efficiency</h2>
+        <p className="mt-2 text-base text-muted-foreground leading-relaxed">
           Our clients report a significant increase in operational efficiency. One client noted a 30% reduction in response times, allowing them to serve their clients better.
         </p>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
