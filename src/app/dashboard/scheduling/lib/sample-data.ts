@@ -48,14 +48,14 @@ export const sampleSites: Site[] = [
 
 
 export const sampleOfficers: Officer[] = [
-  { id: 'S001', name: 'John Smith', grade: 'A' },
-  { id: 'S002', name: 'Jane Doe', grade: 'B' },
-  { id: 'S003', name: 'Peter Jones', grade: 'C' },
-  { id: 'S004', name: 'Mary Williams', grade: 'B' },
-  { id: 'S005', name: 'David Brown', grade: 'C' },
-  { id: 'S006', name: 'Susan Davis', grade: 'A' },
-  { id: 'S007', name: 'Michael Miller', grade: 'D' },
-  { id: 'S008', name: 'Linda Wilson', grade: 'C' },
-  { id: 'S009', name: 'Robert Moore', grade: 'B' },
-  { id: 'S010', name: 'Karen Taylor', grade: 'B' },
+  { id: 'S001', name: 'John Smith', grade: 'A', role: 'Supervisor', shifts: [] },
+  { id: 'S002', name: 'Jane Doe', grade: 'B', role: 'Access Controller', shifts: [] },
+  { id: 'S003', name: 'Peter Jones', grade: 'C', role: 'Patroller', shifts: [] },
+  { id: 'S004', name: 'Mary Williams', grade: 'B', role: 'CCTV Operator', shifts: [] },
+  { id: 'S005', name: 'David Brown', grade: 'C', role: 'Patroller', shifts: [] },
+  { id: 'S006', name: 'Susan Davis', grade: 'A', role: 'Site Manager', shifts: [] },
+  { id: 'S007', name: 'Michael Miller', grade: 'D', role: 'Armed Response', shifts: [] },
+  { id: 'S008', name: 'Linda Wilson', grade: 'C', role: 'Access Controller', shifts: [] },
+  { id: 'S009', name: 'Robert Moore', grade: 'B', role: 'Dog Handler', shifts: [] },
+  { id: 'S010', name: 'Karen Taylor', grade: 'B', role: 'Supervisor', shifts: [] },
 ];

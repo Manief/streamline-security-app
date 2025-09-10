@@ -8,8 +8,14 @@ import { OfficerGrid } from './OfficerGrid';
 import { PreviewModal } from './PreviewModal';
 import { Button } from '@/components/ui/button';
 import { sampleOfficers } from '../lib/sample-data';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import type { Site } from '../lib/types';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import type { Site, Officer } from '../lib/types';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { CalendarIcon } from 'lucide-react';
+import { Calendar } from '@/components/ui/calendar';
+import { format } from 'date-fns';
+import { cn } from '@/lib/utils';
+import type { DateRange } from 'react-day-picker';
 
 interface RosterFormProps {
     sites: Site[];
@@ -18,6 +24,8 @@ interface RosterFormProps {
 export function RosterForm({ sites }: RosterFormProps) {
   const [selectedSiteId, setSelectedSiteId] = React.useState<string | null>(null);
   const [showPreview, setShowPreview] = React.useState(false);
+  const [dateRange, setDateRange] = React.useState<DateRange | undefined>(undefined);
+  const [assignedOfficers, setAssignedOfficers] = React.useState<Officer[]>(sampleOfficers);
 
   const selectedSite = sites.find(s => s.id === selectedSiteId);
 
@@ -40,7 +48,52 @@ export function RosterForm({ sites }: RosterFormProps) {
         <>
           <Card>
             <CardHeader>
-              <CardTitle>2. Define Shift Pattern</CardTitle>
+              <CardTitle>2. Select Date Range</CardTitle>
+              <CardDescription>Select the start and end date for the roster.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button
+                      id="date"
+                      variant={"outline"}
+                      className={cn(
+                        "w-[300px] justify-start text-left font-normal",
+                        !dateRange && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="mr-2 h-4 w-4" />
+                      {dateRange?.from ? (
+                        dateRange.to ? (
+                          <>
+                            {format(dateRange.from, "LLL dd, y")} -{" "}
+                            {format(dateRange.to, "LLL dd, y")}
+                          </>
+                        ) : (
+                          format(dateRange.from, "LLL dd, y")
+                        )
+                      ) : (
+                        <span>Pick a date range</span>
+                      )}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      initialFocus
+                      mode="range"
+                      defaultMonth={dateRange?.from}
+                      selected={dateRange}
+                      onSelect={setDateRange}
+                      numberOfMonths={2}
+                    />
+                  </PopoverContent>
+                </Popover>
+            </CardContent>
+          </Card>
+        
+          <Card>
+            <CardHeader>
+              <CardTitle>3. Define Shift Pattern</CardTitle>
             </CardHeader>
             <CardContent>
               <ShiftPatternSelector requirements={selectedSite.requirements} />
@@ -49,16 +102,21 @@ export function RosterForm({ sites }: RosterFormProps) {
 
           <Card>
             <CardHeader>
-              <CardTitle>3. Assign Officers</CardTitle>
+              <CardTitle>4. Assign Officers</CardTitle>
+               <CardDescription>Add officers and assign their shifts for the selected date range.</CardDescription>
             </CardHeader>
             <CardContent>
-              <OfficerGrid officers={sampleOfficers} />
+              <OfficerGrid 
+                officers={assignedOfficers}
+                setOfficers={setAssignedOfficers}
+                dateRange={dateRange}
+              />
             </CardContent>
           </Card>
 
           <div className="flex justify-end gap-4">
             <Button variant="outline">Save as Draft</Button>
-            <Button onClick={() => setShowPreview(true)}>Preview & Confirm</Button>
+            <Button onClick={() => setShowPreview(true)} disabled={!dateRange?.from || !dateRange?.to}>Preview & Confirm</Button>
           </div>
         </>
       )}
@@ -66,6 +124,7 @@ export function RosterForm({ sites }: RosterFormProps) {
       {showPreview && selectedSite && (
         <PreviewModal
           site={selectedSite}
+          officers={assignedOfficers}
           onClose={() => setShowPreview(false)}
         />
       )}

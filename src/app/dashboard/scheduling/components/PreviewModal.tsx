@@ -15,25 +15,23 @@ import type { Site, Officer } from '../lib/types';
 import { saveRosterToFirestore } from '../actions';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
-import { sampleOfficers } from '../lib/sample-data';
-
 
 interface PreviewModalProps {
   site: Site;
+  officers: Officer[];
   onClose: () => void;
 }
 
-export function PreviewModal({ site, onClose }: PreviewModalProps) {
+export function PreviewModal({ site, officers, onClose }: PreviewModalProps) {
   const [isSaving, setIsSaving] = React.useState(false);
   const { toast } = useToast();
 
   const handlePublish = async () => {
     setIsSaving(true);
-    // In a real app, you'd pass the actual assigned officers.
-    // For now, we'll use the sample officers as a placeholder.
+    
     const rosterData = {
       site: site,
-      officers: sampleOfficers,
+      officers: officers,
     };
     
     const result = await saveRosterToFirestore(rosterData);
@@ -70,9 +68,9 @@ export function PreviewModal({ site, onClose }: PreviewModalProps) {
             [A table or grid showing the full weekly schedule with officers assigned to shifts would be displayed here.]
           </p>
           <div className="mt-4 p-4 bg-muted/50 rounded-lg">
-            <h4 className="font-semibold mb-2">Officers to be assigned:</h4>
+            <h4 className="font-semibold mb-2">Assigned Officers:</h4>
             <div className="flex flex-wrap gap-2">
-                {sampleOfficers.map(o => <span key={o.id} className="text-sm bg-background p-2 rounded-md">{o.name}</span>)}
+                {officers.map(o => <span key={o.id} className="text-sm bg-background p-2 rounded-md">{o.name}</span>)}
             </div>
           </div>
         </div>
