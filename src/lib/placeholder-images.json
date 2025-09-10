@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "increased-efficiency",
+      "description": "A graph showing upward trends in efficiency.",
+      "imageUrl": "https://picsum.photos/seed/efficiency/600/400",
+      "imageHint": "graph efficiency"
+    },
+    {
+      "id": "improved-communication",
+      "description": "Team members collaborating and communicating effectively.",
+      "imageUrl": "https://picsum.photos/seed/communication/600/400",
+      "imageHint": "team communication"
+    },
+    {
+      "id": "data-driven-decisions",
+      "description": "A person analyzing data on a screen with charts.",
+      "imageUrl": "https://picsum.photos/seed/data/600/400",
+      "imageHint": "data analysis"
+    }
+  ]
 }
