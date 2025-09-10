@@ -96,7 +96,7 @@ export function RosterForm({ clientSites }: RosterFormProps) {
           <Card>
             <CardHeader>
               <CardTitle>3. Define Shift Pattern</CardTitle>
-            </CardHeader>
+            </Header>
             <CardContent>
               <ShiftPatternSelector requirements={selectedSite.requirements} />
             </CardContent>
