@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from 'react';
@@ -126,6 +125,7 @@ export function RosterForm({ sites }: RosterFormProps) {
           site={selectedSite}
           officers={assignedOfficers}
           onClose={() => setShowPreview(false)}
+          dateRange={dateRange}
         />
       )}
     </div>
