@@ -74,13 +74,14 @@ export default function DashboardLayout({
 }) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const pageTitle = menuItems.find((item) => pathname === item.href)?.label || "Dashboard";
 
   return (
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center justify-between p-2">
-            <Logo />
+            <Logo abbreviated />
           </div>
         </SidebarHeader>
         <SidebarContent>
@@ -119,9 +120,15 @@ export default function DashboardLayout({
       <SidebarInset>
         <header className="flex h-16 items-center border-b px-6">
           <SidebarTrigger className="mr-4"/>
-          <h2 className="text-xl font-semibold">
-            {menuItems.find((item) => pathname === item.href)?.label || "Dashboard"}
-          </h2>
+          <div className="flex items-center gap-3">
+             <h2 className="text-xl font-semibold">
+                StreamlineSecurityOperations
+            </h2>
+            <span className="text-xl font-normal text-muted-foreground hidden sm:inline-block">/</span>
+            <h2 className="text-xl font-semibold text-muted-foreground hidden sm:inline-block">
+                {pageTitle}
+            </h2>
+          </div>
           <div className="ml-auto">{/* Actions can go here */}</div>
         </header>
         <main className="flex-1 overflow-y-auto bg-muted/30 p-6">{children}</main>
