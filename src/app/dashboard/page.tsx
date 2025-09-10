@@ -1,3 +1,4 @@
+
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { EfficiencyHighlight } from "@/components/EfficiencyHighlight";
 import Image from "next/image";
@@ -6,22 +7,23 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8">
       <Card>
-        <CardHeader>
-          <CardTitle>Welcome to your Dashboard</CardTitle>
-          <CardDescription>
-            You can navigate to different sections of the application using the sidebar.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-            <div className="relative aspect-[2/1] w-full overflow-hidden rounded-lg">
-                 <Image
-                    src="/sso1.png"
-                    alt="Office workspace"
-                    fill
-                    className="object-cover"
-                    data-ai-hint="office workspace"
-                />
+        <CardContent className="p-0">
+          <div className="relative aspect-[2/1] w-full overflow-hidden rounded-t-lg">
+            <Image
+              src="/sso1.png"
+              alt="Office workspace"
+              fill
+              className="object-cover"
+              data-ai-hint="office workspace"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+            <div className="absolute bottom-0 left-0 p-6">
+              <CardTitle className="text-3xl text-white">Welcome to your Dashboard</CardTitle>
+              <CardDescription className="mt-2 text-base text-white/90">
+                You can navigate to different sections of the application using the sidebar.
+              </CardDescription>
             </div>
+          </div>
         </CardContent>
       </Card>
 
