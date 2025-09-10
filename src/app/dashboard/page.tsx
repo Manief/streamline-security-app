@@ -1,5 +1,6 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { EfficiencyHighlight } from "@/components/EfficiencyHighlight";
+import Image from "next/image";
 
 export default function DashboardPage() {
   return (
@@ -11,6 +12,17 @@ export default function DashboardPage() {
             You can navigate to different sections of the application using the sidebar.
           </CardDescription>
         </CardHeader>
+        <CardContent>
+            <div className="relative aspect-[2/1] w-full overflow-hidden rounded-lg">
+                 <Image
+                    src="https://picsum.photos/seed/dashboard/800/400"
+                    alt="Office workspace"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="office workspace"
+                />
+            </div>
+        </CardContent>
       </Card>
 
       <Card>
