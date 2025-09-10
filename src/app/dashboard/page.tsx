@@ -24,6 +24,19 @@ export default function DashboardPage() {
             </CardContent>
         </div>
       </Card>
+
+      <Card>
+        <div className="p-6">
+            <CardHeader className="p-0">
+                <CardTitle className="text-2xl mb-4">Automated Reporting</CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+                <p className="text-muted-foreground">
+                    Generate comprehensive reports automatically, saving time and reducing human error while providing valuable insights and quick access to Company Functions including comprehensive reporting
+                </p>
+            </CardContent>
+        </div>
+      </Card>
     </div>
   );
 }
