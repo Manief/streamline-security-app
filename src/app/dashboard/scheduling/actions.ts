@@ -41,3 +41,19 @@ export async function getSites(): Promise<Site[]> {
         return []; // Return an empty array in case of an error
     }
 }
+
+
+export async function getRosters() {
+  try {
+    const rostersCollection = collection(db, 'rosters');
+    const rosterSnapshot = await getDocs(rostersCollection);
+    const rostersList = rosterSnapshot.docs.map(doc => ({
+      id: doc.id,
+      ...doc.data()
+    }));
+    return rostersList;
+  } catch (error) {
+    console.error("Error fetching rosters: ", error);
+    return [];
+  }
+}

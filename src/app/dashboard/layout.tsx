@@ -37,7 +37,8 @@ import {
   Bot,
   LogOut,
   User,
-  Home
+  Home,
+  Users
 } from "lucide-react";
 import { Logo } from "@/components/logo";
 import { useAuth } from "@/hooks/use-auth";
@@ -53,6 +54,7 @@ const menuItems = [
     { href: "/dashboard/qr-patrol-setup", label: "QR Patrol Setup", icon: QrCode },
     { href: "/dashboard/qr-patrol-report", label: "QR Patrol Report", icon: FileText },
     { href: "/dashboard/scheduling", label: "Scheduling", icon: Calendar },
+    { href: "/dashboard/master-roster", label: "Master Roster", icon: Users },
     { href: "/dashboard/security-survey", label: "Security Survey", icon: ClipboardCheck },
     { href: "/dashboard/qr-patrol-management", label: "QR Patrol Management", icon: ListTodo },
     { href: "/dashboard/site-visit", label: "Site Visit", icon: Map },
