@@ -1,12 +1,12 @@
 
 export interface Site {
-  id: number;
+  id: string; // Firestore document ID
   name: string;
   requirements: ShiftRequirement[];
 }
 
 export interface ShiftRequirement {
-  shiftType: 'Day' | 'Night';
+  shiftType: 'Day' | 'Night' | 'Evening';
   time: string;
   required: number;
 }

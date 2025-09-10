@@ -1,7 +1,10 @@
 import { RosterForm } from "./components/RosterForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { getSites } from "./actions";
 
-export default function SchedulingPage() {
+export default async function SchedulingPage() {
+  const sites = await getSites();
+
   return (
     <Card>
       <CardHeader>
@@ -11,7 +14,7 @@ export default function SchedulingPage() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <RosterForm />
+        <RosterForm sites={sites} />
       </CardContent>
     </Card>
   );

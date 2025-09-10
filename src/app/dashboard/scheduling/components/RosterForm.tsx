@@ -7,14 +7,19 @@ import { ShiftPatternSelector } from './ShiftPatternSelector';
 import { OfficerGrid } from './OfficerGrid';
 import { PreviewModal } from './PreviewModal';
 import { Button } from '@/components/ui/button';
-import { sampleSites, sampleOfficers } from '../lib/sample-data';
+import { sampleOfficers } from '../lib/sample-data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import type { Site } from '../lib/types';
 
-export function RosterForm() {
-  const [selectedSiteId, setSelectedSiteId] = React.useState<number | null>(null);
+interface RosterFormProps {
+    sites: Site[];
+}
+
+export function RosterForm({ sites }: RosterFormProps) {
+  const [selectedSiteId, setSelectedSiteId] = React.useState<string | null>(null);
   const [showPreview, setShowPreview] = React.useState(false);
 
-  const selectedSite = sampleSites.find(s => s.id === selectedSiteId);
+  const selectedSite = sites.find(s => s.id === selectedSiteId);
 
   return (
     <div className="space-y-8">
@@ -23,7 +28,11 @@ export function RosterForm() {
           <CardTitle>1. Select Site</CardTitle>
         </CardHeader>
         <CardContent>
-          <SitePicker sites={sampleSites} onSelectSite={setSelectedSiteId} />
+          <SitePicker 
+            sites={sites} 
+            selectedSiteId={selectedSiteId}
+            onSelectSite={setSelectedSiteId} 
+          />
         </CardContent>
       </Card>
 

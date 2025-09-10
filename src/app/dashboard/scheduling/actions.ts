@@ -1,7 +1,7 @@
 'use server';
 
 import { db } from '@/lib/firebase';
-import { collection, addDoc } from 'firebase/firestore';
+import { collection, addDoc, getDocs } from 'firebase/firestore';
 import type { Site, Officer } from './lib/types';
 
 interface RosterData {
@@ -25,4 +25,19 @@ export async function saveRosterToFirestore(rosterData: RosterData) {
     console.error('Error saving roster: ', error);
     return { success: false, error: 'Failed to save roster.' };
   }
+}
+
+export async function getSites(): Promise<Site[]> {
+    try {
+        const sitesCollection = collection(db, 'sites');
+        const siteSnapshot = await getDocs(sitesCollection);
+        const sitesList = siteSnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        } as Site));
+        return sitesList;
+    } catch (error) {
+        console.error("Error fetching sites: ", error);
+        return []; // Return an empty array in case of an error
+    }
 }
