@@ -3,6 +3,7 @@ import './globals.css';
 import { AuthProvider } from '@/context/auth-context';
 import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
+import { app } from '@/lib/firebase'; // Import Firebase
 
 export const metadata: Metadata = {
   title: 'StreamlineSecurityOperations - Secure Business Operations',
