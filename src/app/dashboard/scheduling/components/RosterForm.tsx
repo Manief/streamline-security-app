@@ -30,6 +30,7 @@ export function RosterForm({ clientSites }: RosterFormProps) {
   // In a real app, you'd fetch the full site object based on the name
   // For now, we'll find it in the sample data for the demo to work.
   const selectedSite = sampleSites.find(s => s.name === selectedSiteName);
+  const isSiteSelected = !!selectedSite;
 
   return (
     <div className="space-y-8">
@@ -45,84 +46,88 @@ export function RosterForm({ clientSites }: RosterFormProps) {
           />
         </CardContent>
       </Card>
-
-      {selectedSite && (
-        <>
-          <Card>
-            <CardHeader>
-              <CardTitle>2. Select Date Range</CardTitle>
-              <CardDescription>Select the start and end date for the roster.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <Button
-                      id="date"
-                      variant={"outline"}
-                      className={cn(
-                        "w-[300px] justify-start text-left font-normal",
-                        !dateRange && "text-muted-foreground"
-                      )}
-                    >
-                      <CalendarIcon className="mr-2 h-4 w-4" />
-                      {dateRange?.from ? (
-                        dateRange.to ? (
-                          <>
-                            {format(dateRange.from, "LLL dd, y")} -{" "}
-                            {format(dateRange.to, "LLL dd, y")}
-                          </>
-                        ) : (
-                          format(dateRange.from, "LLL dd, y")
-                        )
+      
+      <Card>
+        <CardHeader>
+          <CardTitle>2. Select Date Range</CardTitle>
+          <CardDescription>Select the start and end date for the roster.</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <fieldset disabled={!isSiteSelected} className="disabled:opacity-50">
+              <Popover>
+                <PopoverTrigger asChild>
+                  <Button
+                    id="date"
+                    variant={"outline"}
+                    className={cn(
+                      "w-[300px] justify-start text-left font-normal",
+                      !dateRange && "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarIcon className="mr-2 h-4 w-4" />
+                    {dateRange?.from ? (
+                      dateRange.to ? (
+                        <>
+                          {format(dateRange.from, "LLL dd, y")} -{" "}
+                          {format(dateRange.to, "LLL dd, y")}
+                        </>
                       ) : (
-                        <span>Pick a date range</span>
-                      )}
-                    </Button>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      initialFocus
-                      mode="range"
-                      defaultMonth={dateRange?.from}
-                      selected={dateRange}
-                      onSelect={setDateRange}
-                      numberOfMonths={1}
-                    />
-                  </PopoverContent>
-                </Popover>
-            </CardContent>
-          </Card>
-        
-          <Card>
-            <CardHeader>
-              <CardTitle>3. Define Shift Pattern</CardTitle>
-            </Header>
-            <CardContent>
-              <ShiftPatternSelector requirements={selectedSite.requirements} />
-            </CardContent>
-          </Card>
+                        format(dateRange.from, "LLL dd, y")
+                      )
+                    ) : (
+                      <span>Pick a date range</span>
+                    )}
+                  </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    initialFocus
+                    mode="range"
+                    defaultMonth={dateRange?.from}
+                    selected={dateRange}
+                    onSelect={setDateRange}
+                    numberOfMonths={1}
+                  />
+                </PopoverContent>
+              </Popover>
+            </fieldset>
+        </CardContent>
+      </Card>
+    
+      <Card>
+        <CardHeader>
+          <CardTitle>3. Define Shift Pattern</CardTitle>
+        </CardHeader>
+        <CardContent>
+           <fieldset disabled={!isSiteSelected} className="disabled:opacity-50">
+              <ShiftPatternSelector requirements={selectedSite?.requirements || []} />
+           </fieldset>
+        </CardContent>
+      </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>4. Assign Officers</CardTitle>
-               <CardDescription>Add officers and assign their shifts for the selected date range.</CardDescription>
-            </Header>
-            <CardContent>
-              <OfficerGrid 
-                officers={assignedOfficers}
-                setOfficers={setAssignedOfficers}
-                dateRange={dateRange}
-              />
-            </CardContent>
-          </Card>
-
-          <div className="flex justify-end gap-4">
-            <Button variant="outline">Save as Draft</Button>
-            <Button onClick={() => setShowPreview(true)} disabled={!dateRange?.from || !dateRange?.to}>Preview & Confirm</Button>
-          </div>
-        </>
+      <Card>
+        <CardHeader>
+          <CardTitle>4. Assign Officers</CardTitle>
+            <CardDescription>Add officers and assign their shifts for the selected date range.</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <fieldset disabled={!isSiteSelected} className="disabled:opacity-50">
+            <OfficerGrid 
+              officers={assignedOfficers}
+              setOfficers={setAssignedOfficers}
+              dateRange={dateRange}
+            />
+          </fieldset>
+        </CardContent>
+      </Card>
+      
+      {isSiteSelected && (
+        <div className="flex justify-end gap-4">
+          <Button variant="outline">Save as Draft</Button>
+          <Button onClick={() => setShowPreview(true)} disabled={!dateRange?.from || !dateRange?.to}>Preview & Confirm</Button>
+        </div>
       )}
-
+      
       {showPreview && selectedSite && (
         <PreviewModal
           site={selectedSite}
