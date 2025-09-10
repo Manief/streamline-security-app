@@ -55,7 +55,7 @@ export function RosterForm({ clientSites }: RosterFormProps) {
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-                <Label>Start Date</Label>
+                <Label htmlFor="start-date">Start Date</Label>
                 <Popover>
                     <PopoverTrigger asChild>
                     <Button
@@ -82,7 +82,7 @@ export function RosterForm({ clientSites }: RosterFormProps) {
                 </Popover>
             </div>
              <div className="space-y-2">
-                <Label>End Date</Label>
+                <Label htmlFor="end-date">End Date</Label>
                 <Popover>
                     <PopoverTrigger asChild>
                     <Button
@@ -104,7 +104,9 @@ export function RosterForm({ clientSites }: RosterFormProps) {
                         mode="single"
                         selected={dateRange?.to}
                         onSelect={(date) => setDateRange(prev => ({...prev, to: date}))}
-                        disabled={{ before: dateRange?.from! }}
+                        disabled={(date) =>
+                            dateRange?.from ? date < dateRange.from : false
+                        }
                         numberOfMonths={1}
                     />
                     </PopoverContent>
