@@ -1,9 +1,12 @@
+
 import { RosterForm } from "./components/RosterForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getSites } from "./actions";
+// import { getSites } from "./actions";
+import { sampleSites } from "./lib/sample-data";
 
 export default async function SchedulingPage() {
-  const sites = await getSites();
+  // const sites = await getSites();
+  const sites = sampleSites; // Using sample data until Firestore API is enabled
 
   return (
     <Card>
