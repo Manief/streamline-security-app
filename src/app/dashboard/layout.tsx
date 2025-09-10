@@ -134,7 +134,9 @@ export default function DashboardLayout({
                 {pageTitle}
             </h2>
           </div>
-          <div className="ml-auto">{/* Actions can go here */}</div>
+          <div className="ml-auto flex items-center gap-2">
+            <SidebarTrigger className="hidden md:flex"/>
+          </div>
         </header>
         <main className="flex-1 overflow-y-auto bg-muted/30 p-6">{children}</main>
       </SidebarInset>
