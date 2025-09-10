@@ -61,27 +61,15 @@ export default function DashboardPage() {
       </div>
 
       <Card>
-        <div className="grid md:grid-cols-2 items-center">
-            <div className="p-6">
-                <CardHeader className="p-0">
-                    <CardTitle className="text-2xl mb-4">Real-Time Monitoring</CardTitle>
-                </CardHeader>
-                <CardContent className="p-0">
-                    <p className="text-muted-foreground">
-                        Stay ahead of potential threats with live tracking and monitoring capabilities, ensuring immediate responses to incidents as they arise.
-                    </p>
-                </CardContent>
-            </div>
-            <div className="relative h-64 md:h-full w-full">
-                <Image
-                    src="https://picsum.photos/seed/guards/600/400"
-                    alt="Security guards monitoring systems"
-                    width={600}
-                    height={400}
-                    className="w-full h-full object-cover rounded-r-lg"
-                    data-ai-hint="security guards"
-                />
-            </div>
+        <div className="p-6">
+            <CardHeader className="p-0">
+                <CardTitle className="text-2xl mb-4">Real-Time Monitoring</CardTitle>
+            </CardHeader>
+            <CardContent className="p-0">
+                <p className="text-muted-foreground">
+                    Stay ahead of potential threats with live tracking and monitoring capabilities, ensuring immediate responses to incidents as they arise.
+                </p>
+            </CardContent>
         </div>
       </Card>
     </div>
