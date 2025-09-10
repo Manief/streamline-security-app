@@ -5,7 +5,7 @@ export function EfficiencyHighlight() {
     <div className="max-w-5xl mx-auto px-6 py-10 text-center">
        <div className="rounded-lg overflow-hidden shadow-md">
         <Image
-          src="/Security Officers.png"
+          src="/Security%20Officers.png"
           alt="Security officers interacting with clients"
           width={1200}
           height={700}
