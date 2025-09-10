@@ -44,13 +44,13 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 flex-shrink-0" />
-                <span className="text-primary-foreground/80">info@streamlinesecurityoperations.com</span>
+                <span className="text-primary-foreground/80">info@ssoprojectname.com</span>
               </li>
             </ul>
           </div>
         </div>
         <div className="mt-8 border-t border-primary-foreground/20 pt-8 text-center text-sm text-primary-foreground/80">
-          <p>&copy; {new Date().getFullYear()} StreamlineSecurityOperations. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} SSO PROJECT NAME. All rights reserved.</p>
         </div>
       </div>
     </footer>

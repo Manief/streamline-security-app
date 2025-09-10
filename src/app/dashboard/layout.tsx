@@ -122,7 +122,7 @@ export default function DashboardLayout({
           <SidebarTrigger className="mr-4"/>
           <div className="flex items-center gap-3">
              <h2 className="text-xl font-semibold">
-                StreamlineSecurityOperations
+                SSO PROJECT NAME
             </h2>
             <span className="text-xl font-normal text-muted-foreground hidden sm:inline-block">/</span>
             <h2 className="text-xl font-semibold text-muted-foreground hidden sm:inline-block">
