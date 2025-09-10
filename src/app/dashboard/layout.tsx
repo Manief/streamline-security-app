@@ -55,7 +55,7 @@ const menuItems = [
     { href: "/dashboard/qr-patrol-report", label: "QR Patrol Report", icon: FileText },
     { href: "/dashboard/scheduling", label: "Scheduling", icon: Calendar },
     { href: "/dashboard/master-roster", label: "Master Roster", icon: Users },
-    { href: "/dashboard/security-survey", label: "Security Survey", icon: ClipboardCheck },
+    { href: "/dashboard/site-requirements", label: "Site Requirements", icon: ClipboardCheck },
     { href: "/dashboard/qr-patrol-management", label: "QR Patrol Management", icon: ListTodo },
     { href: "/dashboard/site-visit", label: "Site Visit", icon: Map },
     { href: "/dashboard/e-occurrence-register", label: "E-Occurrence Register", icon: Book },
@@ -76,7 +76,7 @@ export default function DashboardLayout({
 }) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
-  const pageTitle = menuItems.find((item) => pathname === item.href)?.label || "Dashboard";
+  const pageTitle = menuItems.find((item) => pathname.startsWith(item.href))?.label || "Dashboard";
 
   return (
     <SidebarProvider>
@@ -92,7 +92,7 @@ export default function DashboardLayout({
               <SidebarMenuItem key={item.label}>
                 <Link href={item.href}>
                   <SidebarMenuButton
-                    isActive={pathname === item.href}
+                    isActive={pathname.startsWith(item.href)}
                     tooltip={{ children: item.label }}
                   >
                     <item.icon />
