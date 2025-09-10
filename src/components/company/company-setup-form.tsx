@@ -6,8 +6,22 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, CardContent, CardTitle, CardDescription } from "@/components/ui/card";
 import { useState } from "react";
 
+type FormData = {
+    companyName: string;
+    registrationNumber: string;
+    vatNumber: string;
+    sarsNumber: string;
+    uifNumber: string;
+    sdlNumber: string;
+    providentFundNumber: string;
+    psiraNumber: string;
+    compensationFundNumber: string;
+    cidbNumber: string;
+    bbbeeLevel: string;
+};
+
 export function CompanySetupForm() {
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     companyName: "",
     registrationNumber: "",
     vatNumber: "",
@@ -21,8 +35,8 @@ export function CompanySetupForm() {
     bbbeeLevel: "",
   });
 
-  const handleChange = (field: string, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value as any }));
+  const handleChange = (field: keyof FormData, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -59,7 +73,7 @@ export function CompanySetupForm() {
               <Input
                 id={key}
                 value={formData[key as keyof typeof formData]}
-                onChange={e => handleChange(key, e.target.value)}
+                onChange={e => handleChange(key as keyof FormData, e.target.value)}
                 placeholder={`Enter ${label}`}
               />
             </div>

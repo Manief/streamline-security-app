@@ -108,8 +108,12 @@ export default function DashboardLayout({
               <AvatarFallback><User /></AvatarFallback>
             </Avatar>
             <div className="flex-1 overflow-hidden group-data-[collapsible=icon]:hidden">
-                <p className="text-sm font-medium truncate text-sidebar-foreground">{user?.name}</p>
-                <p className="text-xs truncate text-sidebar-foreground/70">{user?.email}</p>
+                {user && (
+                  <>
+                    <p className="text-sm font-medium truncate text-sidebar-foreground">{user.name}</p>
+                    <p className="text-xs truncate text-sidebar-foreground/70">{user.email}</p>
+                  </>
+                )}
             </div>
             <Button variant="ghost" size="icon" onClick={logout} className="text-sidebar-foreground group-data-[collapsible=icon]:w-full">
               <LogOut className="h-4 w-4" />
