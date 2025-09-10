@@ -15,7 +15,7 @@ export default function DashboardPage() {
         <CardContent>
             <div className="relative aspect-[2/1] w-full overflow-hidden rounded-lg">
                  <Image
-                    src="https://picsum.photos/seed/dashboard/800/400"
+                    src="/sso1.png"
                     alt="Office workspace"
                     fill
                     className="object-cover"
