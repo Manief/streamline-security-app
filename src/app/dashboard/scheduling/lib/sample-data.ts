@@ -1,3 +1,4 @@
+
 import type { Site, Officer } from './types';
 
 export const sampleSites: Site[] = [
