@@ -49,14 +49,29 @@ export function CompanySetupForm() {
     setNewClient(prev => ({ ...prev, [field]: value }));
   };
 
-  const handleAddClient = () => {
+  const handleAddClient = async () => {
     if (!newClient.clientName || !newClient.clientAddress) {
         toast({ variant: "destructive", title: "Missing Information", description: "Please provide at least a client name and address." });
         return;
     }
     const clientToAdd: Client = { ...newClient, id: `client-${Date.now()}` };
-    setClients(prev => [...prev, clientToAdd]);
+    const updatedClients = [...clients, clientToAdd];
+    setClients(updatedClients);
     setNewClient(initialClientData); // Reset form
+
+    // Save the entire profile with the new client
+    setIsSaving(true);
+    const fullProfile: Omit<CompanyProfile, 'id'> = { ...companyData, clients: updatedClients };
+    const result = await saveCompanyProfile(fullProfile);
+
+    if (result.success) {
+        toast({ title: "Client Added", description: `${clientToAdd.clientName} has been added and saved.` });
+    } else {
+        // If saving failed, remove the client we just added to keep UI in sync with DB
+        setClients(clients); 
+        toast({ variant: "destructive", title: "Error", description: result.error });
+    }
+    setIsSaving(false);
   };
 
   const handleRemoveClient = (clientId: string) => {
@@ -143,7 +158,7 @@ export function CompanySetupForm() {
                         <Label>Contact Number</Label>
                         <Input value={newClient.contactNumber} onChange={(e) => handleClientChange("contactNumber", e.target.value)} placeholder="555-1234" />
                     </div>
-                    <Button type="button" variant="outline" onClick={handleAddClient}><PlusCircle className="mr-2 h-4 w-4" /> Add Client</Button>
+                    <Button type="button" variant="outline" onClick={handleAddClient} disabled={isSaving}><PlusCircle className="mr-2 h-4 w-4" /> Add Client</Button>
                 </div>
 
                 <div className="border rounded-lg overflow-hidden">
