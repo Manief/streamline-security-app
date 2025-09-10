@@ -1,3 +1,4 @@
+
 "use client";
 
 import React from 'react';
@@ -53,7 +54,7 @@ export function RosterForm({ clientSites }: RosterFormProps) {
           <CardDescription>Select the start and end date for the roster.</CardDescription>
         </CardHeader>
         <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <fieldset disabled={!isSiteSelected} className="disabled:opacity-50 space-y-2">
+            <div className="space-y-2">
                 <Label>Start Date</Label>
                 <Popover>
                     <PopoverTrigger asChild>
@@ -79,8 +80,8 @@ export function RosterForm({ clientSites }: RosterFormProps) {
                     />
                     </PopoverContent>
                 </Popover>
-            </fieldset>
-             <fieldset disabled={!isSiteSelected || !dateRange?.from} className="disabled:opacity-50 space-y-2">
+            </div>
+             <div className="space-y-2">
                 <Label>End Date</Label>
                 <Popover>
                     <PopoverTrigger asChild>
@@ -91,6 +92,7 @@ export function RosterForm({ clientSites }: RosterFormProps) {
                         "w-full justify-start text-left font-normal",
                         !dateRange?.to && "text-muted-foreground"
                         )}
+                        disabled={!dateRange?.from}
                     >
                         <CalendarIcon className="mr-2 h-4 w-4" />
                         {dateRange?.to ? format(dateRange.to, "LLL dd, y") : <span>Pick an end date</span>}
@@ -102,12 +104,12 @@ export function RosterForm({ clientSites }: RosterFormProps) {
                         mode="single"
                         selected={dateRange?.to}
                         onSelect={(date) => setDateRange(prev => ({...prev, to: date}))}
-                        disabled={{ before: dateRange?.from }}
+                        disabled={{ before: dateRange?.from! }}
                         numberOfMonths={1}
                     />
                     </PopoverContent>
                 </Popover>
-            </fieldset>
+            </div>
         </CardContent>
       </Card>
     
