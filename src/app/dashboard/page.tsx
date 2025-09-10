@@ -1,26 +1,7 @@
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import Image from "next/image";
-import { placeholderImages } from "@/lib/placeholder-images";
+import { EfficiencyHighlight } from "@/components/EfficiencyHighlight";
 
 export default function DashboardPage() {
-  const successStories = [
-    {
-      id: "increased-efficiency",
-      title: "Increased Efficiency",
-      description: "Our clients report a significant increase in operational efficiency. One client noted a 30% reduction in response times, allowing them to serve their clients better.",
-    },
-    {
-      id: "improved-communication",
-      title: "Improved Communication",
-      description: "With our communication tools, teams are more connected than ever. A security manager shared how instant messaging and alerts have drastically reduced miscommunication.",
-    },
-    {
-      id: "data-driven-decisions",
-      title: "Data-Driven Decisions",
-      description: "Our analytics features have empowered clients to make strategic decisions. A client mentioned how insights led to optimized resource allocation and cost savings.",
-    }
-  ];
-
   return (
     <div className="space-y-8">
       <Card>
@@ -57,6 +38,8 @@ export default function DashboardPage() {
             </CardContent>
         </div>
       </Card>
+
+      <EfficiencyHighlight />
     </div>
   );
 }
