@@ -122,11 +122,12 @@ export default function DashboardLayout({
         </SidebarFooter>
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-16 items-center border-b px-6">
-          <SidebarTrigger className="mr-4"/>
+        <header className="flex h-16 items-center border-b px-4 sm:px-6">
+          <SidebarTrigger className="mr-4 md:hidden"/>
           <div className="flex items-center gap-3">
              <h2 className="text-xl font-semibold">
-                StreamlineSecurityOperations
+                <span className="sm:hidden">SSO</span>
+                <span className="hidden sm:inline-block">StreamlineSecurityOperations</span>
             </h2>
             <span className="text-xl font-normal text-muted-foreground hidden sm:inline-block">/</span>
             <h2 className="text-xl font-semibold text-muted-foreground hidden sm:inline-block">

@@ -13,13 +13,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import { LayoutDashboard, LogOut } from 'lucide-react';
+import { LayoutDashboard, LogOut, Menu } from 'lucide-react';
 import { usePathname } from 'next/navigation';
-import { cn } from '@/lib/utils';
+import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import React from 'react';
 
 export function Header() {
   const { isAuthenticated, user, logout } = useAuth();
   const pathname = usePathname();
+  const [isSheetOpen, setIsSheetOpen] = React.useState(false);
 
   const navLinks = [
     { href: "/#features", label: "Features" },
@@ -31,6 +33,10 @@ export function Header() {
   if (isAuthenticated && pathname.startsWith('/dashboard')) {
     return null; // Don't render public header on dashboard pages
   }
+  
+  const handleLinkClick = () => {
+    setIsSheetOpen(false);
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -47,7 +53,7 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <div className="ml-auto flex items-center gap-4">
+        <div className="ml-auto flex items-center gap-2">
           {isAuthenticated ? (
              <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -77,15 +83,51 @@ export function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <>
+            <div className="hidden md:flex md:items-center md:gap-2">
               <Button variant="outline" asChild>
                 <Link href="/login">Login</Link>
               </Button>
               <Button asChild>
                 <Link href="/register">Register</Link>
               </Button>
-            </>
+            </div>
           )}
+          
+          <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="md:hidden">
+                <Menu className="h-5 w-5" />
+                <span className="sr-only">Open main menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left">
+              <div className="flex flex-col gap-6 pt-6">
+                <Logo />
+                <nav>
+                  <ul className="flex flex-col gap-4">
+                    {navLinks.map(link => (
+                      <li key={link.label}>
+                        <Link href={link.href} className="text-lg font-medium text-muted-foreground transition-colors hover:text-foreground" onClick={handleLinkClick}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+                 {!isAuthenticated && (
+                  <div className="mt-auto flex flex-col gap-2">
+                    <Button variant="outline" asChild>
+                      <Link href="/login" onClick={handleLinkClick}>Login</Link>
+                    </Button>
+                    <Button asChild>
+                      <Link href="/register" onClick={handleLinkClick}>Register</Link>
+                    </Button>
+                  </div>
+                )}
+              </div>
+            </SheetContent>
+          </Sheet>
+
         </div>
       </div>
     </header>
