@@ -5,7 +5,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
-  title: 'OpsCenter - Secure Business Operations',
+  title: 'StreamlineSecurityOperations - Secure Business Operations',
   description: 'Comprehensive digital solutions for secure business operations management.',
 };
 
