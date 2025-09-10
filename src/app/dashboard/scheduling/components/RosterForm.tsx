@@ -75,7 +75,7 @@ export function RosterForm({ clientSites }: RosterFormProps) {
                         initialFocus
                         mode="single"
                         selected={dateRange?.from}
-                        onSelect={(date) => setDateRange(prev => ({...prev, from: date}))}
+                        onSelect={(date) => setDateRange(prev => ({...prev, from: date, to: prev?.to && date && date > prev.to ? undefined : prev?.to}))}
                         numberOfMonths={1}
                     />
                     </PopoverContent>

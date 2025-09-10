@@ -8,7 +8,7 @@ export default async function SchedulingPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Create Weekly Roster</CardTitle>
+        <CardTitle>Create Monthly Roster</CardTitle>
         <CardDescription>
           Company: <strong>{company.name}</strong><br />
           Select a client site from your Company Setup to begin scheduling.
