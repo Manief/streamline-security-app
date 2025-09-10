@@ -5,13 +5,13 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  "projectId": "studio-4388205992-97be0",
-  "appId": "1:493169892418:web:58f713319a9a49a96121db",
-  "storageBucket": "studio-4388205992-97be0.firebasestorage.app",
-  "apiKey": "AIzaSyD48vyp48z9_TyohLvkzB4OSi5uHPpnoGA",
-  "authDomain": "studio-4388205992-97be0.firebaseapp.com",
-  "measurementId": "",
-  "messagingSenderId": "493169892418"
+  apiKey: "AIzaSyByqB1D9tC-mkAJBLITOlqfZKVV8nmtwcI",
+  authDomain: "digitize-security-solutions.firebaseapp.com",
+  projectId: "digitize-security-solutions",
+  storageBucket: "digitize-security-solutions.firebasestorage.app",
+  messagingSenderId: "1054662044478",
+  appId: "1:1054662044478:web:1f3bd46d1e2ba8b88dda6f",
+  measurementId: "G-PNFK1D57XW"
 };
 
 // Initialize Firebase
