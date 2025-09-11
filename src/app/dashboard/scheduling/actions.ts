@@ -2,7 +2,7 @@
 'use server';
 
 import { db } from '@/lib/firebase';
-import { collection, addDoc, getDocs, query, limit } from 'firebase/firestore';
+import { collection, addDoc, getDocs, query, limit, Timestamp } from 'firebase/firestore';
 import type { Site, Officer } from './lib/types';
 import type { CompanyProfile } from '../company-setup/lib/types';
 
@@ -49,10 +49,20 @@ export async function getRosters() {
   try {
     const rostersCollection = collection(db, 'rosters');
     const rosterSnapshot = await getDocs(rostersCollection);
-    const rostersList = rosterSnapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
+    const rostersList = rosterSnapshot.docs.map(doc => {
+      const data = doc.data();
+      // Firestore timestamps are not serializable for Client Components.
+      // We need to convert it to a plain object.
+      const createdAt = data.createdAt as Timestamp;
+      return {
+        id: doc.id,
+        ...data,
+        createdAt: {
+          seconds: createdAt.seconds,
+          nanoseconds: createdAt.nanoseconds
+        }
+      };
+    });
     return rostersList;
   } catch (error) {
     console.error("Error fetching rosters: ", error);
@@ -71,12 +81,24 @@ export async function getCompanySetup() {
     }
 
     const companyDoc = querySnapshot.docs[0];
-    const companyData = companyDoc.data() as Omit<CompanyProfile, 'id'>;
+    const companyData = companyDoc.data();
+
+    // The data fetched from firestore is not a plain object and cannot be passed to client components
+    // It needs to be serialized.
+    const sanitizedData: { [key: string]: any } = {};
+    for (const key in companyData) {
+      const value = companyData[key];
+      if (value instanceof Timestamp) {
+        // Skipping timestamps for now as they are not directly used in the form
+        // and cause serialization issues. If you need them, convert to string or number.
+        continue;
+      }
+      sanitizedData[key] = value;
+    }
     
-    // The name is nested inside companyData, let's return the whole object
     return {
       name: companyData.companyName || "Your Company",
-      ...companyData
+      ...sanitizedData
     };
   } catch (error) {
     console.error("Error fetching company setup: ", error);
