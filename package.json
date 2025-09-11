@@ -13,7 +13,7 @@
     "postinstall": "patch-package"
   },
   "engines": {
-    "node": "20"
+    "node": "20.18.1"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.14.1",
