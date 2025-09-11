@@ -1,9 +1,9 @@
 import { RosterForm } from "./components/RosterForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getCompanySetup } from "./actions"; // New function to fetch company name + clients
+import { getCompanySetup } from "./actions";
 
 export default async function SchedulingPage() {
-  const company = await getCompanySetup(); // { name: "DigitalSecurityOperations", clients: ["Toonblast", "Silverlake", ...] }
+  const company = await getCompanySetup();
 
   return (
     <Card>

@@ -74,7 +74,7 @@ export async function getCompanySetup() {
     
     return {
       name: companyData.companyName || "Your Company",
-      clients: companyData.clients.map(client => client.clientName) || [],
+      clients: companyData.clients ? companyData.clients.map(client => client.clientName) : [],
     };
   } catch (error) {
     console.error("Error fetching company setup: ", error);

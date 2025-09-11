@@ -20,7 +20,7 @@ export function SitePicker({ sites, selectedSiteName, onSelectSite }: SitePicker
           <SelectValue placeholder="Select a site..." />
         </SelectTrigger>
         <SelectContent>
-          {sites.length > 0 ? (
+          {sites && sites.length > 0 ? (
             sites.map(siteName => (
               <SelectItem key={siteName} value={siteName}>
                 {siteName}
