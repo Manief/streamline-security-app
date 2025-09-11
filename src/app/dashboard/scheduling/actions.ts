@@ -1,3 +1,4 @@
+
 'use server';
 
 import { db } from '@/lib/firebase';
@@ -66,15 +67,16 @@ export async function getCompanySetup() {
 
     if (querySnapshot.empty) {
       console.log("No company profile found.");
-      return { name: "Your Company", clients: [] };
+      return null;
     }
 
     const companyDoc = querySnapshot.docs[0];
     const companyData = companyDoc.data() as Omit<CompanyProfile, 'id'>;
     
+    // The name is nested inside companyData, let's return the whole object
     return {
       name: companyData.companyName || "Your Company",
-      clients: companyData.clients ? companyData.clients.map(client => client.clientName) : [],
+      ...companyData
     };
   } catch (error) {
     console.error("Error fetching company setup: ", error);

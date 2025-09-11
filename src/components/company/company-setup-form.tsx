@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2, PlusCircle, Trash2 } from "lucide-react";
 import { saveCompanyProfile } from "@/app/dashboard/company-setup/actions";
 import type { CompanyProfile, Client } from "@/app/dashboard/company-setup/lib/types";
+import { getCompanySetup } from "@/app/dashboard/scheduling/actions";
 
 const initialCompanyData: Omit<CompanyProfile, 'id' | 'clients'> = {
     companyName: "",
@@ -39,7 +40,41 @@ export function CompanySetupForm() {
   const [clients, setClients] = useState<Client[]>([]);
   const [newClient, setNewClient] = useState(initialClientData);
   const [isSaving, setIsSaving] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
+
+  useEffect(() => {
+    async function fetchCompanyProfile() {
+      setIsLoading(true);
+      try {
+        const profile = await getCompanySetup();
+        if (profile) {
+            // We get back more than we need, so we map it to the form fields
+            setCompanyData({
+                companyName: profile.name || "",
+                registrationNumber: profile.registrationNumber || "",
+                vatNumber: profile.vatNumber || "",
+                sarsNumber: profile.sarsNumber || "",
+                uifNumber: profile.uifNumber || "",
+                sdlNumber: profile.sdlNumber || "",
+                providentFundNumber: profile.providentFundNumber || "",
+                psiraNumber: profile.psiraNumber || "",
+                compensationFundNumber: profile.compensationFundNumber || "",
+                cidbNumber: profile.cidbNumber || "",
+                bbbeeLevel: profile.bbbeeLevel || "",
+            });
+            setClients(profile.clients || []);
+        }
+      } catch (error) {
+        console.error("Failed to fetch company profile:", error);
+        toast({ variant: "destructive", title: "Error", description: "Could not load company data." });
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchCompanyProfile();
+  }, [toast]);
+
 
   const handleCompanyChange = (field: keyof typeof initialCompanyData, value: string) => {
     setCompanyData(prev => ({ ...prev, [field]: value }));
@@ -59,23 +94,14 @@ export function CompanySetupForm() {
     setClients(updatedClients);
     setNewClient(initialClientData); // Reset form
 
-    // Save the entire profile with the new client
-    setIsSaving(true);
-    const fullProfile: Omit<CompanyProfile, 'id'> = { ...companyData, clients: updatedClients };
-    const result = await saveCompanyProfile(fullProfile);
-
-    if (result.success) {
-        toast({ title: "Client Added", description: `${clientToAdd.clientName} has been added and saved.` });
-    } else {
-        // If saving failed, remove the client we just added to keep UI in sync with DB
-        setClients(clients); 
-        toast({ variant: "destructive", title: "Error", description: result.error });
-    }
-    setIsSaving(false);
+    // We don't save on every client add anymore, user will click "Save Company Profile"
+    // This provides a better UX than a save on every single client addition.
+    toast({ title: "Client Staged", description: `${clientToAdd.clientName} is ready to be saved.` });
   };
 
   const handleRemoveClient = (clientId: string) => {
     setClients(prev => prev.filter(c => c.id !== clientId));
+    toast({ title: "Client Removed", description: "Client has been removed from the list." });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -106,6 +132,10 @@ export function CompanySetupForm() {
     { label: "CIDB Registration Number", key: "cidbNumber" },
     { label: "B-BBEE Level", key: "bbbeeLevel" },
   ];
+
+  if (isLoading) {
+    return <div className="flex justify-center items-center p-8"><Loader2 className="h-8 w-8 animate-spin" /></div>
+  }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
